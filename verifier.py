@@ -15,9 +15,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 SHINANIOT = {
-    "760000000000010633": "אלישע רפאלה · Ramot", "760000000000011330": "מושיחוב נטלה · Ramot", "760000000000010515": "צ'ונה אלאדי אפרת · Ramot", "760000000000011333": "חרוב באדר (שינן) · Ramot", "1040000000000013134": "בודנר אסתר · Kanfei Nesharim", "1040000000000013012": "דבורה נעים מלינה · Kanfei Nesharim", "1040000000000011305": "כהן אלכסנדרה · Kanfei Nesharim",
+    "760000000000010633": "אלישע רפאלה · Ramot", "760000000000011330": "מושיחוב נטלה · Ramot", "760000000000010515": "צ'ונה אלאדי אפרת · Ramot", "760000000000011333": "חרוב באדר (שינן) · Ramot", "1040000000000013134": "בודנר אסתר · Kanfei Nesharim", "1040000000000013012": "דבורה נעים מלינה · Kanfei Nesharim", "1040000000000011305": "כהן אלכסנדרה · Kanfei Nesharim", "760000000000011898": "Dr מנסור שהאב (dentiste) · Ramot",
 }
-RECHERCHES = [(110, "שיננית רמות"), (110, "שיננית כנפי נשרים")]
+RECHERCHES = [(110, "שיננית רמות"), (110, "שיננית כנפי נשרים"), (110, "מנסור רמות")]
 URL_RECHERCHE = "https://www.meuhedet.co.il/search?rn=1065&mod={}&q="
 ETAT = Path(__file__).resolve().parent / "etat.json"
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
