@@ -15,9 +15,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 SHINANIOT = {
-    "760000000000010633": "אלישע רפאלה · Ramot", "760000000000011330": "מושיחוב נטלה · Ramot", "760000000000010515": "צ'ונה אלאדי אפרת · Ramot", "760000000000011333": "חרוב באדר (שינן) · Ramot", "1040000000000013134": "בודנר אסתר · Kanfei Nesharim", "1040000000000013012": "דבורה נעים מלינה · Kanfei Nesharim", "1040000000000011305": "כהן אלכסנדרה · Kanfei Nesharim", "760000000000011898": "Dr מנסור שהאב (dentiste) · Ramot",
+    "760000000000011898": "Dr מנסור שהאב (dentiste) · Ramot",
 }
-RECHERCHES = [(110, "שיננית רמות"), (110, "שיננית כנפי נשרים"), (110, "מנסור רמות")]
+RECHERCHES = [(110, "מנסור רמות")]
 URL_RECHERCHE = "https://www.meuhedet.co.il/search?rn=1065&mod={}&q="
 ETAT = Path(__file__).resolve().parent / "etat.json"
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
@@ -34,7 +34,7 @@ def telegram(msg):
     print("TELEGRAM >", msg.replace("\n", " | "))
     if not (TOKEN and CHAT_ID):
         return
-    data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": msg}).encode()
+    data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": msg, "parse_mode": "HTML"}).encode()
     urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data, timeout=20)
 
 
@@ -90,11 +90,11 @@ def main():
     for pid, (d, h) in resultats.items():
         connue, ancienne = pid in meilleures, meilleures.get(pid)
         if d and connue and (ancienne is None or d < ancienne):
-            nouvelles.append(f"{SHINANIOT[pid]} : {fmt(d)} à {h}"
+            nouvelles.append(f"🔴 {SHINANIOT[pid]} : <b>{fmt(d)} à {h}</b>"
                              + (f" (avant : {fmt(ancienne)})" if ancienne else " (avant : rien dans les 3 mois)"))
         meilleures[pid] = d
     if nouvelles:
-        telegram("🦷 RENDEZ-VOUS LIBÉRÉ !\n" + "\n".join(nouvelles) + "\nRéserve vite sur l'appli Meuhedet !")
+        telegram("🔴🔴 <b>RENDEZ-VOUS LIBÉRÉ !</b> 🔴🔴\n" + "\n".join(nouvelles) + "\nRéserve vite sur l'appli Meuhedet !")
 
     resume = "\n".join(f"• {SHINANIOT[pid]} : " + (f"{fmt(d)} à {h}" if d else "rien dans les 3 mois")
                        for pid, (d, h) in ordre)
