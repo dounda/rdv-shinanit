@@ -99,7 +99,7 @@ def main():
     resume = "\n".join(f"• {SHINANIOT[pid]} : " + (f"{fmt(d)} à {h}" if d else "rien dans les 3 mois")
                        for pid, (d, h) in ordre)
     if resume != etat.get("dernier_resume"):
-        telegram("📋 Rendez-vous les plus proches :\n" + resume)
+        print("Liste (non envoyee sur Telegram) :", resume.replace("\n", " | "))
         etat["dernier_resume"] = resume
     etat["meilleures"] = {k: (v.isoformat() if v else None) for k, v in meilleures.items()}
     ETAT.write_text(json.dumps(etat, ensure_ascii=False, indent=2), encoding="utf-8")
